@@ -1,0 +1,49 @@
+{
+  "name": "render",
+  "summary": "screenshot an HTML design option so the model can see what it drew",
+  "requiresAnyOf": [
+    "chrome-headless-shell",
+    "google-chrome",
+    "chromium",
+    "chromium-browser",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  ],
+  "resolveAs": "bin",
+  "health": [
+    "{bin}",
+    "--version"
+  ],
+  "announce": true,
+  "tools": [
+    {
+      "name": "screenshot",
+      "description": "Render a local HTML file to a PNG at a given viewport and return the image path. Use this to SEE a design option you wrote before asking for feedback.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string"
+          },
+          "out": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "html",
+          "out"
+        ]
+      },
+      "effect": "executes",
+      "command": [
+        "{bin}",
+        "--headless",
+        "--screenshot={out}",
+        "--window-size={width},900",
+        "{html}"
+      ]
+    }
+  ]
+}

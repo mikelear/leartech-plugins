@@ -1,0 +1,23 @@
+{
+  "name": "ios-sim",
+  "summary": "drive the iOS Simulator to show a build running",
+  "requires": ["xcrun"],
+  "health": ["xcrun", "simctl", "help"],
+  "announce": true,
+  "tools": [
+    {
+      "name": "list_devices",
+      "description": "List the available iOS Simulator devices on this machine.",
+      "schema": { "type": "object", "properties": {} },
+      "effect": "reads",
+      "command": ["xcrun", "simctl", "list", "devices", "available"]
+    },
+    {
+      "name": "list_runtimes",
+      "description": "List the iOS Simulator runtimes installed on this machine (an empty list means no simulator can boot — install one from Xcode's Platforms pane).",
+      "schema": { "type": "object", "properties": {} },
+      "effect": "reads",
+      "command": ["xcrun", "simctl", "list", "runtimes"]
+    }
+  ]
+}

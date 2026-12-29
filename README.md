@@ -1,0 +1,37 @@
+# leartech-plugins
+
+Local-tool plugin manifests for the ship-proven shell — the `plugin__<name>__<tool>`
+lane. A plugin here is ONE JSON file under `plugins/`, describing a capability that
+already exists on the operator's machine (a headless browser, a simulator, a CLI) as
+tools the model may call.
+
+Nothing in the shell knows this repository exists. Installing from it is naming it:
+
+```sh
+ship-proven plugin add github.com/mikelear/leartech-plugins/render
+ship-proven plugin add github.com/mikelear/leartech-plugins/ios-sim
+```
+
+which fetches `plugins/<name>.json` from `raw.githubusercontent.com` at `main`,
+health-checks it against THIS machine, and records it in `~/.config/leartech/plugins.json`
+with the URL as its `source`.
+
+## A manifest
+
+| field | what it does |
+|---|---|
+| `name` | the middle of `plugin__<name>__<tool>`; no `__` |
+| `requires` / `requiresAnyOf` | binaries that must resolve (any-of for a capability with many names) |
+| `resolveAs` | the placeholder the resolved any-of binary binds to (`{bin}` by default) |
+| `health` | an argv that must exit 0 — run at install AND at every shell startup |
+| `tools[]` | `name`, `description`, `schema`, `effect` (`reads` / `executes`), `command` (an argv template with `{arg}` placeholders) |
+
+`effect: executes` tools ride the shell's `--allow-exec` approval gate exactly like
+`local__bash`. A plugin unhealthy at startup is skipped and named, never silently absent.
+
+## Plugins here
+
+| name | what it wraps | needs |
+|---|---|---|
+| `render` | headless Chrome: HTML → PNG at a phone viewport | Chrome/Chromium anywhere the any-of list finds it |
+| `ios-sim` | `xcrun simctl` — list devices and runtimes | Xcode command-line tools |

@@ -45,5 +45,20 @@
         "{html}"
       ]
     }
-  ]
+  ],
+  "install": {
+    "google-chrome": "brew install --cask google-chrome",
+    "chromium": "brew install --cask chromium",
+    "chrome-headless-shell": "npx @puppeteer/browsers install chrome-headless-shell@stable"
+  },
+  "docs": "https://github.com/mikelear/leartech-plugins/blob/main/plugins/render.md",
+  "example": {
+    "tool": "screenshot",
+    "args": {
+      "html": "data:text/html,<h1>hello from plugin try</h1>",
+      "out": "/tmp/plugin-try-render.png",
+      "width": 390
+    },
+    "expect": "bytes written to file"
+  }
 }

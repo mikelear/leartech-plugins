@@ -35,3 +35,12 @@ with the URL as its `source`.
 |---|---|---|
 | `render` | headless Chrome: HTML → PNG at a phone viewport | Chrome/Chromium anywhere the any-of list finds it |
 | `ios-sim` | `xcrun simctl` — list devices and runtimes | Xcode command-line tools |
+
+## Try it
+
+Each manifest can carry an `example` (a tool, its args, and a substring the output must contain) and `install` hints per dependency. `ship-proven plugin try <name>` runs the example through the same command path the model's tool call uses — and when the dependency is missing it prints the install hint instead.
+
+```sh
+ship-proven plugin try ios-sim
+ship-proven plugin try render
+```

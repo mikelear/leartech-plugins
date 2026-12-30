@@ -44,3 +44,7 @@ Each manifest can carry an `example` (a tool, its args, and a substring the outp
 ship-proven plugin try ios-sim
 ship-proven plugin try render
 ```
+
+## run
+
+`run: {tool, description}` names the ONE tool that does what the plugin is for (ios-sim: `launch`; render: `screenshot`). The shell marks it in the model's tool description (`[plugin:ios-sim · run]`), in `/plugins`' RUN column, in the startup banner and at the end of `plugin try`; `example` stays the side-effect-free check.

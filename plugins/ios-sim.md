@@ -24,3 +24,10 @@ Health is `xcrun simctl help`. An empty runtime list means no simulator can boot
 
 The `device` is a UDID from `list_devices`; `plugin__ios-sim__boot` etc. are
 `executes` tools, so they ask once like `local__bash`.
+
+## run
+
+`run` names the entry point: `plugin__ios-sim__launch` (launch an installed app
+on a booted device). The model sees the tool as
+`[plugin:ios-sim · run] …`, `/plugins` shows it in the RUN column, and
+`/plugins try ios-sim` ends with `run it: plugin__ios-sim__launch`.

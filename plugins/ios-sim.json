@@ -155,5 +155,9 @@
     "tool": "list_runtimes",
     "args": {},
     "expect": "iOS"
+  },
+  "run": {
+    "tool": "launch",
+    "description": "launch an installed app on a booted simulator device \u2014 the point of the plugin"
   }
 }

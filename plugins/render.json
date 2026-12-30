@@ -60,5 +60,9 @@
       "width": 390
     },
     "expect": "bytes written to file"
+  },
+  "run": {
+    "tool": "screenshot",
+    "description": "render an HTML page to a PNG at a phone viewport \u2014 the point of the plugin"
   }
 }

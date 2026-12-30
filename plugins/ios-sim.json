@@ -41,6 +41,110 @@
         "list",
         "runtimes"
       ]
+    },
+    {
+      "name": "boot",
+      "description": "Boot a simulator device by UDID (from list_devices). No-op if it is already booted.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "device"
+        ]
+      },
+      "effect": "executes",
+      "command": [
+        "xcrun",
+        "simctl",
+        "boot",
+        "{device}"
+      ]
+    },
+    {
+      "name": "install",
+      "description": "Install a built .app (or .ipa) onto a booted simulator device.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string"
+          },
+          "app": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "device",
+          "app"
+        ]
+      },
+      "effect": "executes",
+      "command": [
+        "xcrun",
+        "simctl",
+        "install",
+        "{device}",
+        "{app}"
+      ]
+    },
+    {
+      "name": "launch",
+      "description": "Launch an installed app on a simulator device and print its pid.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string"
+          },
+          "bundle": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "device",
+          "bundle"
+        ]
+      },
+      "effect": "executes",
+      "command": [
+        "xcrun",
+        "simctl",
+        "launch",
+        "{device}",
+        "{bundle}"
+      ]
+    },
+    {
+      "name": "screenshot",
+      "description": "Screenshot a simulator device to a PNG file and return the path.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string"
+          },
+          "out": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "device",
+          "out"
+        ]
+      },
+      "effect": "executes",
+      "command": [
+        "xcrun",
+        "simctl",
+        "io",
+        "{device}",
+        "screenshot",
+        "{out}"
+      ]
     }
   ],
   "install": {
